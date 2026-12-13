@@ -8,9 +8,11 @@
 
 ## شكل الشغل
 
-<img src="media/1-upload.png" width="240" alt="اختيار صورة الفاتورة"> <img src="media/2-extracted.png" width="240" alt="البيانات بعد القراءة"> <img src="media/3-downloaded.png" width="240" alt="بعد تنزيل Excel">
+<img src="media/2-extracted.png" width="260" alt="البيانات بعد القراءة">
 
 فيديو قصير للشغل كله من الموبايل: [`media/demo.mp4`](media/demo.mp4)
+
+نموذج الفاتورة المستخدم في الفيديو (بيانات غير حقيقية): [`media/sample-invoice.jpg`](media/sample-invoice.jpg)
 
 ## التشغيل
 
@@ -34,29 +36,30 @@ python3 -m http.server 8000   # وبعدين افتح http://localhost:8000
 
 ## الدقة الحقيقية (مقاسة في المتصفح)
 
-`node scripts/accuracy.mjs` (محتاج Playwright) على ٥ فواتير **مش** الصورة النموذجية، بنفس نسخة المتصفح اللي بتشتغل في الصفحة:
+`node scripts/accuracy.mjs` (محتاج Playwright) على ٦ فواتير **مش** الصورة النموذجية، بنفس نسخة المتصفح اللي بتشتغل في الصفحة:
 
 | الخانة | صح |
 |---|---|
-| رقم الفاتورة | 5/5 |
-| التاريخ | 5/5 |
-| اسم البائع | 3/5 |
-| اسم المشتري | 4/5 |
-| الرقم الضريبي للبائع | 4/5 |
-| الرقم الضريبي للمشتري | 4/5 |
-| الإجمالي قبل الضريبة | 4/5 |
-| الضريبة | 4/5 |
-| الإجمالي | 4/5 |
-| **إجمالي الخانات** | **37/45 (82%)** |
+| رقم الفاتورة | 6/6 |
+| التاريخ | 6/6 |
+| اسم البائع | 4/6 |
+| اسم المشتري | 5/6 |
+| الرقم الضريبي للبائع | 5/6 |
+| الرقم الضريبي للمشتري | 5/6 |
+| الإجمالي قبل الضريبة | 4/6 |
+| الضريبة | 4/6 |
+| الإجمالي | 5/6 |
+| **إجمالي الخانات** | **44/54 (81%)** |
 
-البنود اتقرت بعددها الصح في ٣ صور من ٥. الوقت في المتصفح: من ٧ لـ ١٥ ثانية للفاتورة (Chrome على لابتوب، من غير وقت تنزيل الموديل).
+البنود اتقرت بعددها الصح في ٣ صور من ٦. الوقت في المتصفح: من ٧ لـ ١٥ ثانية للفاتورة (Chrome على لابتوب، من غير وقت تنزيل الموديل).
 
 **اللي بيغلط، بيغلط فين:**
 - `01-clean-classic`: اسم البائع اتقرا ناقص.
-- `03-photo-tilted` (صورة مايلة + ظل + ضوضاء): الخانات كلها اتقرت لكن البنود لأ.
+- `03-photo-tilted` (صورة مايلة + ظل + ضوضاء): الخانات الأساسية اتقرت لكن الإجماليات والبنود لأ.
 - `04-photo-dim` (أغمق وأقل وضوحًا): أسماء البائع والمشتري والأرقام الضريبية والإجماليات مقروءتش.
+- `06-photo-document` (الفاتورة المصوّرة بالكاميرا — اللي في الفيديو): كل الخانات التسعة والبنود التلاتة اتقروا صح.
 
-**عن مجموعة الاختبار، بصراحة:** الفواتير الخمسة **صور مولّدة خصيصًا للمشروع** (٣ تخطيطات، واتنين منهم اتعمل فيهم ميل وظل وضوضاء وتصغير عشان يبقوا زي صورة موبايل) — مش فواتير حقيقية من شركات. يعني ٨٢٪ دي **متفائلة** مقارنة بورقة مصوّرة بكاميرا موبايل في إضاءة وحشة. لو جرّبت فاتورة حقيقية وطلعت أقل، ده متوقع.
+**عن مجموعة الاختبار، بصراحة:** الفواتير الخمسة **صور مولّدة خصيصًا للمشروع** (٣ تخطيطات، واتنين منهم اتعمل فيهم ميل وظل وضوضاء وتصغير، وواحدة مصوّرة بالكاميرا على ورقة) — مش فواتير حقيقية من شركات. يعني ٨٢٪ دي **متفائلة** مقارنة بورقة مصوّرة بكاميرا موبايل في إضاءة وحشة. لو جرّبت فاتورة حقيقية وطلعت أقل، ده متوقع.
 
 ## حجم الصفحة
 
@@ -86,4 +89,4 @@ Open it from a phone at whatever URL you host it on — `index.html` sits at the
 
 **How it reads:** tesseract.js (wasm) runs three passes (Arabic psm 4, Arabic psm 6, and an English-only pass for identifiers like `TAX-2026-0088`, which the Arabic model misreads as digits); `lib/parse.js` then works on word boxes — each Arabic label is matched, the value beside it is taken, side-by-side columns are split by word gaps, and the money is trusted only when subtotal + VAT = total. Missing fields come back empty and are listed; nothing is guessed. The model downloads once (~16 MB) and is cached by the browser.
 
-**Measured in the browser** (`node scripts/accuracy.mjs`, 5 invoices that are not the bundled sample): 37/45 fields (82%) — invoice number 5/5, date 5/5, seller 3/5, buyer 4/5, both VAT numbers 4/5, subtotal/VAT/total 4/5, item rows correct in 3/5. **Caveat:** those invoices are renders made for this project (two degraded to look like phone photos), not real customer invoices, so real-world scans can score lower.
+**Measured in the browser** (`node scripts/accuracy.mjs`, 6 invoices that are not the bundled sample): 44/54 fields (81%) — invoice number 6/6, date 6/6, seller 4/6, buyer 5/6, both VAT numbers 5/6, subtotal and VAT 4/6, total 5/6, item rows correct in 4/6. The photographed sample invoice (06) reads all nine fields and all three item rows correctly. **Caveat:** those invoices are renders made for this project (two degraded to look like phone photos), not real customer invoices, so real-world scans can score lower.
