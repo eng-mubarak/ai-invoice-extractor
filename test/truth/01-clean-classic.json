@@ -1,0 +1,12 @@
+{
+  "number": "INV-2026-0173",
+  "date": "2026-10-14",
+  "sellerName": "مؤسسة النخيل للمقاولات",
+  "buyerName": "شركة رواد التقنية",
+  "sellerVat": "311223344500003",
+  "buyerVat": "302334455600003",
+  "subtotal": 4850,
+  "vatAmount": 727.5,
+  "total": 5577.5,
+  "itemsCount": 3
+}

@@ -1,0 +1,12 @@
+{
+  "number": "TAX-2026-0088",
+  "date": "2026-09-03",
+  "sellerName": "شركة البناء الحديث",
+  "buyerName": "مؤسسة الأمل التجارية",
+  "sellerVat": "310998877600003",
+  "buyerVat": "305443322100003",
+  "subtotal": 1200,
+  "vatAmount": 180,
+  "total": 1380,
+  "itemsCount": 2
+}

@@ -1,0 +1,12 @@
+{
+  "number": "INV-2026-0201",
+  "date": "2026-11-05",
+  "sellerName": "شركة الرياض للخدمات الهندسية",
+  "buyerName": "مؤسسة دلتا للتوريدات",
+  "sellerVat": "312345678900003",
+  "buyerVat": "309876543200003",
+  "subtotal": 8600,
+  "vatAmount": 1290,
+  "total": 9890,
+  "itemsCount": 2
+}

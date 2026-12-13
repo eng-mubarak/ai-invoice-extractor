@@ -1,0 +1,12 @@
+{
+  "number": "INV-2026-0345",
+  "date": "2026-12-01",
+  "sellerName": "شركة سمارت سوليوشنز",
+  "buyerName": "مؤسسة الفهد التجارية",
+  "sellerVat": "301112223300003",
+  "buyerVat": "304445556600003",
+  "subtotal": 2450,
+  "vatAmount": 367.5,
+  "total": 2817.5,
+  "itemsCount": 2
+}
